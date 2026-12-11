@@ -1,23 +1,17 @@
 import { useRef } from 'react';
 import { FaPaperPlane, FaWhatsapp } from 'react-icons/fa';
 import { HiArrowRight } from 'react-icons/hi';
-import { useGsapContext } from '../hooks/useAnimations';
+import { useGsapContext, revealElements } from '../hooks/useAnimations';
 
 export default function ContactCTA({ onOpenEnquiry }) {
   const sectionRef = useRef(null);
 
-  useGsapContext(sectionRef, (gsap) => {
-    gsap.from('.cta-banner', {
-      y: 30,
+  useGsapContext(sectionRef, (gsap, ScrollTrigger) => {
+    revealElements(gsap, ScrollTrigger, '.cta-banner', {
+      y: 26,
       scale: 0.98,
-      opacity: 0,
-      duration: 0.75,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: '.cta-banner',
-        start: 'top 86%',
-        once: true,
-      },
+      duration: 0.7,
+      stagger: 0,
     });
   }, []);
 

@@ -8,7 +8,7 @@ import {
 } from 'react-icons/fa6';
 import logoDark from '../assets/logo/logo-dark.webp';
 import { SERVICES } from '../data/services';
-import { useGsapContext } from '../hooks/useAnimations';
+import { useGsapContext, revealElements } from '../hooks/useAnimations';
 
 const QUICK_LINKS = [
   { label: 'Home', href: '#home' },
@@ -22,20 +22,14 @@ const QUICK_LINKS = [
 export default function Footer({ onNavigate, onSelectService, onOpenEnquiry }) {
   const footerRef = useRef(null);
 
-  useGsapContext(footerRef, (gsap) => {
-    gsap.from('.footer-col', {
-      y: 22,
-      opacity: 0,
-      duration: 0.65,
+  useGsapContext(footerRef, (gsap, ScrollTrigger) => {
+    revealElements(gsap, ScrollTrigger, '.footer-col', {
+      y: 20,
+      duration: 0.6,
       stagger: 0.08,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: footerRef.current,
-        start: 'top 90%',
-        once: true,
-      },
+      triggerEl: footerRef.current,
     });
-  });
+  }, []);
 
   const socialItems = [
     {

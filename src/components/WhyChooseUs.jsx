@@ -7,7 +7,7 @@ import {
   FaUserCheck,
   FaSearchPlus,
 } from 'react-icons/fa';
-import { useGsapContext } from '../hooks/useAnimations';
+import { useGsapContext, revealElements } from '../hooks/useAnimations';
 
 const STATS = [
   {
@@ -52,30 +52,18 @@ const PILLARS = [
 export default function WhyChooseUs() {
   const sectionRef = useRef(null);
 
-  useGsapContext(sectionRef, (gsap) => {
-    gsap.from('.why-header', {
+  useGsapContext(sectionRef, (gsap, ScrollTrigger) => {
+    revealElements(gsap, ScrollTrigger, '.why-header', {
       y: 24,
-      opacity: 0,
       duration: 0.65,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: '.why-header',
-        start: 'top 86%',
-        once: true,
-      },
+      stagger: 0,
     });
 
-    gsap.from('.why-card', {
-      y: 26,
-      opacity: 0,
+    revealElements(gsap, ScrollTrigger, '.why-card', {
+      y: 24,
       duration: 0.6,
       stagger: 0.08,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: '.why-grid',
-        start: 'top 84%',
-        once: true,
-      },
+      triggerEl: sectionRef.current?.querySelector('.why-grid'),
     });
 
     // Animated counters for verified stats

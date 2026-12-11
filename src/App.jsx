@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useLenis } from './hooks/useLenis';
 import IntroScreen from './components/IntroScreen';
 import RouteLoader from './components/RouteLoader';
@@ -68,7 +69,14 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FFF9F1] text-[#24201D] overflow-x-clip">
-      {showIntro && <IntroScreen onComplete={() => setShowIntro(false)} />}
+      {showIntro && (
+        <IntroScreen
+          onComplete={() => {
+            setShowIntro(false);
+            setTimeout(() => ScrollTrigger.refresh(), 60);
+          }}
+        />
+      )}
 
       <RouteLoader active={routeState.active} label={routeState.label} />
 

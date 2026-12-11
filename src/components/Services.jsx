@@ -4,7 +4,7 @@ import { FaBirthdayCake, FaUsers, FaRing } from 'react-icons/fa';
 import { MdOutlineChair } from 'react-icons/md';
 import { HiOutlineDotsHorizontal } from 'react-icons/hi';
 import { SERVICES } from '../data/services';
-import { useGsapContext } from '../hooks/useAnimations';
+import { useGsapContext, revealElements } from '../hooks/useAnimations';
 
 const ICON_MAP = {
   weddings: FaRing,
@@ -18,30 +18,18 @@ const ICON_MAP = {
 export default function Services({ onSelectService }) {
   const sectionRef = useRef(null);
 
-  useGsapContext(sectionRef, (gsap) => {
-    gsap.from('.services-header', {
-      y: 28,
-      opacity: 0,
-      duration: 0.7,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: '.services-header',
-        start: 'top 86%',
-        once: true,
-      },
+  useGsapContext(sectionRef, (gsap, ScrollTrigger) => {
+    revealElements(gsap, ScrollTrigger, '.services-header', {
+      y: 24,
+      duration: 0.65,
+      stagger: 0,
     });
 
-    gsap.from('.service-card', {
-      y: 30,
-      opacity: 0,
-      duration: 0.65,
-      stagger: 0.08,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: '.services-grid',
-        start: 'top 84%',
-        once: true,
-      },
+    revealElements(gsap, ScrollTrigger, '.service-card', {
+      y: 24,
+      duration: 0.6,
+      stagger: 0.07,
+      triggerEl: sectionRef.current?.querySelector('.services-grid'),
     });
   }, []);
 

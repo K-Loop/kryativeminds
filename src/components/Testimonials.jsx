@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react';
 import { FaStar, FaChevronLeft, FaChevronRight, FaQuoteLeft } from 'react-icons/fa6';
 import { TESTIMONIALS as SAMPLE_TESTIMONIALS } from '../data/testimonials';
-import { useGsapContext } from '../hooks/useAnimations';
+import { useGsapContext, revealElements } from '../hooks/useAnimations';
 
 export default function Testimonials() {
   const [startIndex, setStartIndex] = useState(0);
@@ -21,32 +21,21 @@ export default function Testimonials() {
     (offset) => SAMPLE_TESTIMONIALS[(startIndex + offset) % total]
   );
 
-  useGsapContext(sectionRef, (gsap) => {
-    gsap.from('.testimonials-heading', {
-      y: 24,
-      opacity: 0,
-      duration: 0.7,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: 'top 82%',
-        once: true,
-      },
+  useGsapContext(sectionRef, (gsap, ScrollTrigger) => {
+    revealElements(gsap, ScrollTrigger, '.testimonials-heading', {
+      y: 22,
+      duration: 0.65,
+      stagger: 0,
+      triggerEl: sectionRef.current,
     });
 
-    gsap.from('.testimonial-card', {
-      y: 24,
-      opacity: 0,
+    revealElements(gsap, ScrollTrigger, '.testimonial-card', {
+      y: 22,
       duration: 0.6,
-      stagger: 0.1,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: '.testimonials-track',
-        start: 'top 85%',
-        once: true,
-      },
+      stagger: 0.08,
+      triggerEl: sectionRef.current?.querySelector('.testimonials-track'),
     });
-  });
+  }, []);
 
   return (
     <section id="testimonials" ref={sectionRef} className="py-16 sm:py-20 bg-white">

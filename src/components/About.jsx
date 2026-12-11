@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { FaGem, FaHandshake, FaHeart } from 'react-icons/fa';
 import { HiArrowRight } from 'react-icons/hi';
 import luxuryTable from '../assets/images/luxury-table-decor.webp';
-import { useGsapContext } from '../hooks/useAnimations';
+import { useGsapContext, revealElements } from '../hooks/useAnimations';
 
 const STRENGTHS = [
   {
@@ -22,30 +22,21 @@ const STRENGTHS = [
 export default function About({ onKnowMore }) {
   const sectionRef = useRef(null);
 
-  useGsapContext(sectionRef, (gsap) => {
-    gsap.from('.about-image', {
-      x: -40,
-      opacity: 0,
-      duration: 0.85,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: 'top 80%',
-        once: true,
-      },
+  useGsapContext(sectionRef, (gsap, ScrollTrigger) => {
+    revealElements(gsap, ScrollTrigger, '.about-image', {
+      x: -32,
+      y: 0,
+      duration: 0.8,
+      stagger: 0,
+      triggerEl: sectionRef.current,
     });
 
-    gsap.from('.about-content > *', {
-      x: 30,
-      opacity: 0,
+    revealElements(gsap, ScrollTrigger, '.about-content > *', {
+      x: 24,
+      y: 0,
       duration: 0.7,
       stagger: 0.1,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: 'top 80%',
-        once: true,
-      },
+      triggerEl: sectionRef.current,
     });
   }, []);
 

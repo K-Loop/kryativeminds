@@ -7,7 +7,7 @@ import {
   HiOutlineZoomIn,
 } from 'react-icons/hi';
 import { GALLERY_CATEGORIES, GALLERY_ITEMS } from '../data/gallery';
-import { useGsapContext } from '../hooks/useAnimations';
+import { useGsapContext, revealElements } from '../hooks/useAnimations';
 
 export default function Gallery({ activeCategory, onCategoryChange }) {
   const sectionRef = useRef(null);
@@ -27,34 +27,22 @@ export default function Gallery({ activeCategory, onCategoryChange }) {
 
   useGsapContext(
     sectionRef,
-    (gsap) => {
-      gsap.from('.gallery-header', {
-        y: 28,
-        opacity: 0,
+    (gsap, ScrollTrigger) => {
+      revealElements(gsap, ScrollTrigger, '.gallery-header', {
+        y: 26,
         duration: 0.7,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: '.gallery-header',
-          start: 'top 86%',
-          once: true,
-        },
+        stagger: 0,
       });
 
-      gsap.from('.gallery-card', {
-        scale: 0.95,
-        y: 24,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.08,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: '.gallery-grid',
-          start: 'top 84%',
-          once: true,
-        },
+      revealElements(gsap, ScrollTrigger, '.gallery-card', {
+        scale: 0.96,
+        y: 22,
+        duration: 0.6,
+        stagger: 0.06,
+        triggerEl: sectionRef.current?.querySelector('.gallery-grid'),
       });
     },
-    []
+    [activeCategory, showAll]
   );
 
   // Keyboard navigation for Lightbox
